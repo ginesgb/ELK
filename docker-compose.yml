@@ -9,7 +9,7 @@ services:
       - "ES_JAVA_OPTS=-Xms1g -Xmx1g"
       - TZ=Europe/Madrid
     ports:
-      - "9200:9200"
+      - "0.0.0.0:9200:9200"
     volumes:
       - ./es-data:/usr/share/elasticsearch/data
     networks:
@@ -42,9 +42,9 @@ services:
       - "LS_JAVA_OPTS=-Xms512m -Xmx512m"
       - TZ=Europe/Madrid
     ports:
-      - "5044:5044"
-      - "50000:50000/tcp"
-      - "50000:50000/udp"
+      - "0.0.0.0:5044:5044"
+      - "0.0.0.0:50000:50000/tcp"
+      - "0.0.0.0:50000:50000/udp"
     volumes:
       - ./logstash/pipeline:/usr/share/logstash/pipeline:ro
     networks:
@@ -68,12 +68,13 @@ services:
       elasticsearch:
         condition: service_healthy
     environment:
+      - SERVER_HOST=0.0.0.0
       - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
-      - SERVER_PUBLICBASEURL=http://localhost:5601
-      - I18N_LOCALE=es-ES
+      - SERVER_PUBLICBASEURL=http://192.168.1.7:5601
+      - I18N_LOCALE=en
       - TZ=Europe/Madrid
     ports:
-      - "5601:5601"
+      - "0.0.0.0:5601:5601"
     networks:
       - elk-net
     healthcheck:
